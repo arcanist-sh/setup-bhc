@@ -1,0 +1,32 @@
+name: Setup bhc
+description: Install bhc, the Basel Haskell Compiler, with the runtime libraries it links against.
+author: arcanist.sh
+branding:
+  icon: cpu
+  color: purple
+
+inputs:
+  version:
+    description: bhc version to install, such as "0.2.31", or "latest".
+    default: latest
+  github-token:
+    description: Token for the GitHub API calls that resolve "latest".
+    default: ${{ github.token }}
+
+outputs:
+  version:
+    description: The bhc version installed.
+    value: ${{ steps.install.outputs.version }}
+  path:
+    description: The directory holding bhc, bhci, bhi and lib/.
+    value: ${{ steps.install.outputs.path }}
+
+runs:
+  using: composite
+  steps:
+    - id: install
+      shell: bash
+      env:
+        BHC_VERSION: ${{ inputs.version }}
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: bash "$GITHUB_ACTION_PATH/install.sh"

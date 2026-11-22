@@ -1,0 +1,26 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compile-and-run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        version: [latest, "0.2.31"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: bhc
+        uses: ./
+        with:
+          version: ${{ matrix.version }}
+      - run: |
+          bhc --version
+          printf 'main :: IO ()\nmain = putStrLn "hello from bhc"\n' > Main.hs
+          bhc Main.hs -o hello
+          ./hello | grep -Fx "hello from bhc"
