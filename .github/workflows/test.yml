@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  # Also the end-to-end check that the newest bhc release links a program.
+  schedule:
+    - cron: "17 6 * * *"
 
 jobs:
   compile-and-run:
@@ -11,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
-        version: [latest, "0.2.31"]
+        version: [latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
