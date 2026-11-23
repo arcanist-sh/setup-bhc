@@ -27,3 +27,14 @@ jobs:
           printf 'main :: IO ()\nmain = putStrLn "hello from bhc"\n' > Main.hs
           bhc Main.hs -o hello
           ./hello | grep -Fx "hello from bhc"
+
+  # Releases up to 0.2.29 list their archives as "<dir>/<archive>" in
+  # SHA256SUMS.txt; installing one checks that format still verifies.
+  older-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          version: "0.2.22"
+      - run: bhc --version
