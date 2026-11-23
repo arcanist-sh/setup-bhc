@@ -34,7 +34,10 @@ if [ ! -x "$dest/bhc" ]; then
   echo "Downloading bhc $version ($asset)"
   curl -fsSL --retry 3 -o "$work/$asset" "$base/$asset"
   curl -fsSL --retry 3 -o "$work/SHA256SUMS.txt" "$base/SHA256SUMS.txt"
-  expected=$(awk -v a="$asset" '$2 == a || $2 == "*" a {print $1}' "$work/SHA256SUMS.txt")
+  # Older releases (up to 0.2.29) list each archive under its build
+  # directory, "bhc-x86_64-linux/bhc-x86_64-linux.tar.gz"; match on the file
+  # name either way.
+  expected=$(awk -v a="$asset" '{ f = $2; sub(/^\*/, "", f); sub(/.*\//, "", f) } f == a { print $1; exit }' "$work/SHA256SUMS.txt")
   if command -v sha256sum >/dev/null; then
     actual=$(sha256sum "$work/$asset" | awk '{print $1}')
   else
