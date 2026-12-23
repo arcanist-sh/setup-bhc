@@ -1,6 +1,8 @@
-# setup-bhc
+<a href="https://arcanist.sh/bhc/">
+  <img src=".github/assets/banner.png" alt="setup-bhc, a GitHub Action: bhc in CI, in one step.">
+</a>
 
-Install [bhc](https://bhc.arcanist.sh), the Basel Haskell Compiler, in a GitHub Actions workflow,
+Install [bhc](https://arcanist.sh/bhc/), the Basel Haskell Compiler, in a GitHub Actions workflow,
 with the runtime libraries it links programs against.
 
 ```yaml
